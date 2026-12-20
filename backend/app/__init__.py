@@ -1,0 +1,1 @@
+"""ENVICOTE backend application package."""

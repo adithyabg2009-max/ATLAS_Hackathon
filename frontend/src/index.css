@@ -1,0 +1,215 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --ivory: #f7f5ef;
+    --paper: #fcfbf7;
+    --white: #ffffff;
+    --forest: #174c3c;
+    --botanical: #6d8f68;
+    --midnight: #071426;
+    --observatory: #102a43;
+    --slate-muted: #5b6a79;
+    --rule: #e2e3dc;
+    --ink: #15222e;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--ivory);
+    color: var(--ink);
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    background-color: var(--ivory);
+    color: var(--ink);
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: 'Newsreader', Georgia, Cambria, 'Times New Roman', serif;
+    font-optical-sizing: auto;
+    letter-spacing: -0.02em;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  /* Light Editorial surfaces */
+  .editorial-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e3dc;
+    box-shadow: 0 1px 2px rgba(7, 20, 38, 0.03), 0 10px 26px -18px rgba(7, 20, 38, 0.14);
+  }
+
+  .editorial-card-interactive {
+    @apply editorial-card transition-all duration-300;
+  }
+
+  .editorial-card-interactive:hover {
+    border-color: #6d8f68;
+    box-shadow: 0 2px 6px rgba(7, 20, 38, 0.05), 0 18px 38px -18px rgba(7, 20, 38, 0.22);
+    transform: translateY(-2px);
+  }
+
+  .editorial-paper {
+    background-color: #fcfbf7;
+    border: 1px solid #e2e3dc;
+  }
+
+  .editorial-kicker {
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[#174C3C];
+  }
+
+  /* Modern Observatory surfaces */
+  .observatory-panel {
+    background-color: #071426;
+    border: 1px solid #1b3854;
+    color: #f1f5f9;
+    box-shadow: 0 24px 56px -28px rgba(4, 12, 24, 0.55);
+  }
+
+  .observatory-card {
+    background-color: #0d2238;
+    border: 1px solid #1f3d59;
+    color: #e2e8f0;
+  }
+
+  .observatory-card-interactive {
+    @apply observatory-card transition-all duration-300;
+  }
+
+  .observatory-card-interactive:hover {
+    border-color: #56a8b8;
+    background-color: #102a43;
+    transform: translateY(-2px);
+  }
+
+  .observatory-kicker {
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[#9BC0CE];
+  }
+
+  /* Subtle technical coordinate grid for observatory sections only */
+  .observatory-grid {
+    background-image:
+      linear-gradient(rgba(148, 179, 209, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 179, 209, 0.055) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  /* Primary editorial & observatory actions — Fitts's Law comfortable targets */
+  .btn-forest {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#174C3C] px-6 py-2.5 text-sm font-semibold text-[#F7F5EF] transition-colors duration-200 hover:bg-[#10382C] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#174C3C] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F5EF];
+  }
+
+  .btn-ivory {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#F7F5EF] px-6 py-2.5 text-sm font-semibold text-[#071426] transition-colors duration-200 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F7F5EF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#071426];
+  }
+
+  .btn-outline-light {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-[#F7F5EF]/35 bg-transparent px-6 py-2.5 text-sm font-semibold text-[#F7F5EF] transition-colors duration-200 hover:border-[#F7F5EF] hover:bg-[#F7F5EF]/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F7F5EF];
+  }
+
+  .btn-outline-editorial {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-[#15222E]/20 bg-white px-5 py-2.5 text-sm font-semibold text-[#15222E] transition-colors duration-200 hover:border-[#174C3C] hover:text-[#174C3C] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#174C3C];
+  }
+
+  .editorial-rule {
+    border-color: #e2e3dc;
+  }
+}
+
+/* Subtle, purposeful reveal transition */
+@keyframes envicote-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-reveal {
+  animation: envicote-fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-reveal {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Plotly toolbar — refined observatory styling */
+.js-plotly-plot .plotly .modebar-container {
+  position: absolute !important;
+  top: -8px !important;
+  right: 4px !important;
+  z-index: 10 !important;
+}
+
+.js-plotly-plot .plotly .modebar {
+  display: flex !important;
+  flex-direction: row !important;
+  background: rgba(16, 42, 67, 0.94) !important;
+  border: 1px solid rgba(155, 192, 206, 0.28) !important;
+  border-radius: 999px !important;
+  padding: 2px 8px !important;
+}
+
+.js-plotly-plot .plotly .modebar-group {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 0 2px !important;
+}
+
+.js-plotly-plot .plotly .modebar-btn svg path {
+  fill: #cbd5e1 !important;
+}
+
+.js-plotly-plot .plotly .modebar-btn:hover svg path {
+  fill: #f7f5ef !important;
+}
+
+/* Light-surface Plotly modebar variant */
+.plotly-light .js-plotly-plot .plotly .modebar {
+  background: rgba(252, 251, 247, 0.95) !important;
+  border: 1px solid #d5d7cf !important;
+}
+
+.plotly-light .js-plotly-plot .plotly .modebar-btn svg path {
+  fill: #425466 !important;
+}
+
+.plotly-light .js-plotly-plot .plotly .modebar-btn:hover svg path {
+  fill: #174c3c !important;
+}
+
+/* Restrained editorial scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #f0eee7;
+}
+::-webkit-scrollbar-thumb {
+  background: #c8ccc2;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8f9b8c;
+}
